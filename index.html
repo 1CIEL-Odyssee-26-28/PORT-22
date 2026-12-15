@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PORT 22 — Audit d'Urgence : un escape game de sensibilisation à la cybersécurité. Repère les failles, résous les énigmes et sors de la salle serveur en 10 minutes.">
+  <meta name="theme-color" content="#040912">
+  <meta name="color-scheme" content="dark">
+  <title>PORT 22 — Audit d'Urgence</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307121d'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='30' font-weight='700' text-anchor='middle' fill='%2338e0ff'%3E22%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+
+  <div id="boot" class="boot" role="status" aria-live="polite">
+    <div class="boot__loader" aria-hidden="true"><span></span></div>
+    <p>Initialisation de la salle serveur…</p>
+  </div>
+
+  <div id="fatal-error" class="fatal" role="alert" hidden>
+    <div class="fatal__card">
+      <p class="eyebrow eyebrow--red">ERREUR DE CHARGEMENT</p>
+      <h1>Impossible de lancer l’audit.</h1>
+      <p id="fatal-message" class="fatal__message"></p>
+      <p class="fatal__hint">Vérifie que le dossier <code>data/</code> se trouve bien à côté de <code>index.html</code>, puis recharge la page.</p>
+    </div>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <main id="main-content">
+
+      <!-- ÉCRAN D'ACCUEIL -->
+      <section id="screen-home" class="screen screen--home" aria-labelledby="home-title">
+        <div class="home">
+          <div class="home__main">
+            <div class="brandline">
+              <span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="brandline__text">NovaLogis <span aria-hidden="true">·</span> Cellule cybersécurité</span>
+              <span class="brandline__tag">Salle B-02</span>
+            </div>
+
+            <p class="hero__eyebrow">Escape game · Sensibilisation cybersécurité</p>
+
+            <h1 id="home-title" class="hero__title" tabindex="-1" data-screen-title>
+              <span class="hero__port">PORT 22</span>
+              <span class="hero__sub"><span class="hero__dash">—</span> Audit d'Urgence</span>
+            </h1>
+
+            <p class="hero__scenario">NovaLogis, 02 h 17. Tu es auditeur en cybersécurité et la porte blindée de la salle serveur vient de se verrouiller derrière toi. Tu as 10 minutes pour repérer les failles, résoudre les énigmes et ouvrir la sortie.</p>
+
+            <form id="start-form" class="start-form" novalidate>
+              <label class="field-label" for="pseudo-input">Ton pseudo d’auditeur</label>
+              <div class="start-form__row">
+                <input id="pseudo-input" class="text-input" name="pseudo" type="text" placeholder="Ex. : Alex" maxlength="18" autocomplete="nickname" required aria-describedby="pseudo-error">
+                <button type="submit" class="btn btn--primary btn--lg" id="start-btn">
+                  Commencer l’audit
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+              <p id="pseudo-error" class="field-error" role="alert"></p>
+            </form>
+
+            <ul class="hero__facts" aria-label="Règles du jeu">
+              <li><b>10:00</b><span>pour sortir</span></li>
+              <li><b>5 failles</b><span>à corriger</span></li>
+              <li><b>5 énigmes</b><span>à résoudre</span></li>
+              <li><b>−15 s</b><span>par erreur</span></li>
+            </ul>
+
+            <p class="hero__offline">Fonctionne hors ligne · Aucune donnée ne quitte ton navigateur.</p>
+          </div>
+
+          <aside class="home__side" aria-label="Briefing et classement">
+            <section class="sas-card" aria-labelledby="sas-title">
+              <div class="sas-card__top">
+                <span class="sas-card__file">DOSSIER D’AUDIT · B-02</span>
+                <span class="sas-card__status"><i aria-hidden="true"></i> VERROUILLÉ</span>
+              </div>
+
+              <div class="vault" aria-hidden="true">
+                <span class="vault__ring vault__ring--1"></span>
+                <span class="vault__ring vault__ring--2"></span>
+                <span class="vault__ring vault__ring--3"></span>
+                <span class="vault__core">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2.5"/></svg>
+                </span>
+              </div>
+
+              <h2 id="sas-title" class="sas-card__label">Sas B-02 · Salle serveur</h2>
+
+              <div class="sas-card__rows">
+                <div class="sas-row"><span class="sas-row__key">Failles à corriger</span><span class="sas-row__val">05</span></div>
+                <div class="sas-row"><span class="sas-row__key">Énigmes à résoudre</span><span class="sas-row__val">05</span></div>
+                <div class="sas-row"><span class="sas-row__key">Temps imparti</span><span class="sas-row__val sas-row__val--cyan">10:00</span></div>
+              </div>
+
+              <ol class="brief-steps">
+                <li>
+                  <span class="brief-steps__num">01</span>
+                  <div><b>Répare les failles</b><p>Clique sur les éléments qui brillent et choisis la bonne pratique.</p></div>
+                </li>
+                <li>
+                  <span class="brief-steps__num">02</span>
+                  <div><b>Résous les énigmes</b><p>Le terminal du PC et le digicode de la porte cachent 5 verrous.</p></div>
+                </li>
+                <li>
+                  <span class="brief-steps__num">03</span>
+                  <div><b>Sors avant 10:00</b><p>La porte ne s’ouvre qu’avec les 5 failles et les 5 énigmes.</p></div>
+                </li>
+              </ol>
+            </section>
+
+            <section class="board-card" aria-labelledby="home-board-title">
+              <div class="board-card__head">
+                <div>
+                  <p class="eyebrow">CLASSEMENT LOCAL</p>
+                  <h2 id="home-board-title">Meilleurs agents</h2>
+                </div>
+                <span class="section-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+                </span>
+              </div>
+              <div id="home-board-list" class="board-card__list"></div>
+              <p id="home-board-note" class="board-card__foot">Les scores restent dans ce navigateur.</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ÉCRAN DE JEU -->
+      <section id="screen-game" class="screen screen--game" aria-labelledby="game-title" hidden>
+        <div class="game-shell">
+          <h2 id="game-title" class="sr-only" tabindex="-1" data-screen-title>Audit en cours : salle serveur B-02</h2>
+
+          <header class="hud">
+            <div class="hud__brand">
+              <span class="hud__mark" aria-hidden="true">22</span>
+              <div class="hud__brand-text">
+                <span class="hud__name">PORT 22</span>
+                <span class="hud__sub">Audit d’urgence · Salle B-02</span>
+              </div>
+            </div>
+
+            <div class="hud__stats" role="group" aria-label="Tableau de bord de l’audit">
+              <div class="stat stat--time" id="stat-time">
+                <span class="stat__label">Chrono</span>
+                <span class="stat__value" id="timer-display">10:00</span>
+              </div>
+              <div class="stat" id="stat-score">
+                <span class="stat__label">Score</span>
+                <span class="stat__value-line"><span class="stat__value" id="score-display">0</span><span class="stat__unit">pts</span></span>
+              </div>
+              <div class="stat">
+                <span class="stat__label">Failles</span>
+                <span class="stat__value" id="flaws-display">0/5</span>
+              </div>
+              <div class="stat">
+                <span class="stat__label">Énigmes</span>
+                <span class="stat__value" id="puzzles-display">0/5</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="playfield">
+            <section id="room-card" class="room-card" aria-label="Salle serveur à inspecter">
+              <div id="room-stage" class="room-stage"></div>
+              <div class="room-footer">
+                <span class="room-footer__signal" aria-hidden="true"></span>
+                <p id="guidance-text" class="room-footer__text" role="status" aria-live="polite">Inspecte la salle : clique sur un élément qui brille. Les énigmes se cachent sur le terminal du poste et sur la porte.</p>
+                <span class="room-footer__lock"><span>Verrou</span><b id="lock-progress">0/10</b></span>
+              </div>
+            </section>
+
+            <nav id="inspect-dock" class="inspect-dock" aria-label="Points d’inspection de la salle"></nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÉCRAN DE FIN -->
+      <section id="screen-end" class="screen screen--end" aria-label="Fin de l’audit" hidden></section>
+    </main>
+  </div>
+
+  <!-- FENÊTRE MODALE : failles, terminal, porte, énigmes -->
+  <dialog id="game-dialog" class="game-dialog" aria-labelledby="modal-title">
+    <div class="modal__panel">
+      <header class="modal__bar">
+        <button type="button" class="icon-btn modal__back" id="modal-back" aria-label="Revenir à la liste des énigmes" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="modal__heading">
+          <p class="modal__eyebrow" id="modal-eyebrow"></p>
+          <h2 class="modal__title" id="modal-title"></h2>
+        </div>
+        <button type="button" class="icon-btn modal__close" id="modal-close" aria-label="Fermer la fenêtre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="modal__content" id="modal-content" tabindex="-1"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="fatal">
+      <div class="fatal__card">
+        <p class="eyebrow eyebrow--red">JAVASCRIPT REQUIS</p>
+        <h1>Active JavaScript pour jouer.</h1>
+        <p class="fatal__message">PORT 22 — Audit d'Urgence a besoin de JavaScript pour fonctionner hors ligne.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <script src="data/game-data.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
